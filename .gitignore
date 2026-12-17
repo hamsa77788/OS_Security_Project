@@ -1,3 +1,8 @@
-/.direnv/
-/confined_d
-/run_tests
+*.o
+confined_d
+run_tests
+tests/extra_probes
+tests/bonus_break_probe
+*.swp
+*.tmp
+.DS_Store

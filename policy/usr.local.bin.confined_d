@@ -1,0 +1,27 @@
+#include <tunables/global>
+
+profile confined_d {
+  #include <abstractions/base>
+
+  network inet stream,
+  deny network raw,
+  deny network inet dgram,
+  deny network unix,
+
+  deny capability,
+
+  /etc/nsswitch.conf r,
+  /etc/passwd r,
+  deny /etc/shadow r,
+  deny /etc/passwd w,
+  /home/kali/os-sec-project/confined_d mr,
+  deny /home/** rwkl,
+  deny /root/** rwkl,
+
+  /usr/lib/** mr,
+  /lib/** mr,
+  /proc/[0-9]*/attr/current r,
+  /proc/*/status r,
+
+  deny /** x,
+}

@@ -1,0 +1,23 @@
+#include <tunables/global>
+
+/usr/bin/curl flags=(enforce) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/ssl_certs>
+
+  network inet stream,
+  network inet6 stream,
+
+  deny network raw,
+  deny network packet,
+  deny capability,
+
+  /usr/bin/curl mr,
+  owner @{HOME}/.curlrc r,
+  owner /tmp/curl_out_* rw,
+
+  deny /etc/shadow r,
+  deny /etc/sudoers r,
+  deny /root/** rw,
+  deny /** x,
+}
